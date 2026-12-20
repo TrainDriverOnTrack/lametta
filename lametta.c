@@ -151,7 +151,7 @@ add_thread(void)
     return;
 
   int pos;
-  while(thread_args[pos = rand() % 100]);
+  while(threads[pos = rand() % 100]);
 
   thread_args[pos] = pos;
   int res = pthread_create(threads + pos, NULL, &thread_func, thread_args + pos);
@@ -186,7 +186,7 @@ draw_tree(void)
       move(y++, x--);
       for (j = 0; j <= 2*i; ++j, ++k)
         {
-          if (thread_args[k])
+          if (threads[k])
             {
               attron(A_BOLD);
               coladdstr(tlights[k] ? k % 7 : 7, "o");
