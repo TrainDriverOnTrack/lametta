@@ -147,7 +147,7 @@ thread_func (void *arg)
 static void
 add_thread(void)
 {
-  if ((!lights) || (nthreads >= 99))
+  if ((!lights) || (nthreads >= 100))
     return;
 
   int pos;
