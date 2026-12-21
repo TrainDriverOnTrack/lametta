@@ -104,7 +104,7 @@ set_prio (int num)
 
   int i;
   for (i = 0; i < 100; ++i)
-    if (thread_args[i] && i % 7 == num)
+    if (threads[i] && i % 7 == num)
       {
         int res = setpriority(PRIO_PROCESS, thread_ids[i], prio_state[num] ? 1 : 20);
         if (res)
@@ -117,7 +117,7 @@ clear_prio (void)
 {
   int i;
   for (i = 0; i < 100; ++i)
-    if (thread_args[i])
+    if (threads[i])
       {
         int res = setpriority(PRIO_PROCESS, thread_ids[i], 20);
         if (res)
